@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🤎</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(135deg,#e6d3b3,#c8a97e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+/* TEXT */
+h1{
+  font-size:48px;
+  color:#5a3e2b;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+/* BUTTON */
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  background:#6b4f3b;
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* 🎉 CONFETTI */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  opacity:.8;
+  animation: fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* 🥳 POPUP */
+.popup{
+  position:absolute;
+  font-size:70px;
+  animation: pop 5s ease forwards;
+}
+
+@keyframes pop{
+  0%{opacity:0; transform:scale(0);}
+  30%{opacity:1; transform:scale(1.5);}
+  80%{opacity:1;}
+  100%{opacity:0; transform:scale(.5);}
+}
+
+/* 🎂 CAKE */
+.cake{
+  position:absolute;
+  bottom:60px;
+}
+
+.layer{
+  width:220px;
+  height:60px;
+  border-radius:15px;
+  margin:auto;
+}
+
+.layer1{background:#5a3e2b;}
+.layer2{background:#f3e1c7; margin-top:-12px;}
+.layer3{background:#c97b63; margin-top:-12px;}
+
+.candles{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:-10px;
+}
+
+.candle{
+  width:8px;
+  height:30px;
+  background:#a3f7bf;
+  position:relative;
+}
+
+.candle::after{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:6px;
+  height:10px;
+  background:orange;
+  border-radius:50%;
+  box-shadow:0 0 10px orange;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 HAPPY BIRTHDAY MY LOVE 🎂</h1>
+<button onclick="start()">Tap here ❤️</button>
+
+<!-- ✅ WORKING SONG -->
+<audio id="music" loop>
+  <source src="https://www.dropbox.com/scl/fi/qs48143mrmnhv2jtqsgx6/Happy-Birthday-Capcut-Templates-Birthday-Capcut-Templates-capcut-capcuttemplates-trending-1-Capcut-Templates.mp3?rlkey=05pscdxhbvgo9vah8ynkfh6px&st=dvhegqfp&dl=1" type="audio/mp3">
+</audio>
+
+<!-- 🎂 CAKE -->
+<div class="cake">
+  <div class="candles">
+    <div class="candle"></div>
+    <div class="candle"></div>
+    <div class="candle"></div>
+    <div class="candle"></div>
+    <div class="candle"></div>
+  </div>
+  <div class="layer layer3"></div>
+  <div class="layer layer2"></div>
+  <div class="layer layer1"></div>
+</div>
+
+<script>
+const colors=["#ff4d6d","#ffbe0b","#3a86ff","#8338ec","#06d6a0"];
+
+/* 🎉 CONFETTI FROM TOP */
+function createConfetti(){
+  const el=document.createElement("div");
+  el.className="confetti";
+
+  el.style.left=Math.random()*100+"vw";
+  el.style.top="-10px"; // 👈 TOP START
+
+  el.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+  let size=6+Math.random()*6;
+  el.style.width=size+"px";
+  el.style.height=size+"px";
+
+  let duration=4+Math.random()*3;
+  el.style.animationDuration=duration+"s";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),duration*1000);
+}
+
+/* 🥳 POPUPS */
+function showPopups(){
+  for(let i=0;i<3;i++){
+    const el=document.createElement("div");
+    el.className="popup";
+    el.innerText="🥳";
+
+    el.style.left=Math.random()*80+10+"%";
+    el.style.top=Math.random()*40+10+"%";
+
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  }
+}
+
+/* 🚀 START */
+function start(){
+  const music=document.getElementById("music");
+
+  // 🔥 force play fix
+  music.volume=1;
+  music.play().catch(()=>{});
+
+  let interval=setInterval(()=>{
+    for(let i=0;i<8;i++) createConfetti();
+  },150);
+
+  setTimeout(()=>clearInterval(interval),20000);
+
+  showPopups();
+}
+</script>
+
+</body>
+</html>

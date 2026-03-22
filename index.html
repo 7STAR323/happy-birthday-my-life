@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 🤎</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+
+  /* SAME CREAM BACKGROUND */
+  background: #e8d8c3;
+}
+
+/* TRANSPARENT GLASS CARD */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  background: rgba(255, 255, 255, 0.15); /* TRANSPARENT */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  padding: 45px;
+  border-radius: 25px;
+  text-align: center;
+  width: 360px;
+
+  color: #3e2c2c;
+
+  /* SOFT SHADOW */
+  box-shadow: 
+    0 25px 60px rgba(0,0,0,0.15),
+    0 5px 15px rgba(0,0,0,0.08);
+
+  /* subtle border for glass effect */
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.card h1 {
+  font-size: 28px;
+}
+
+.card p {
+  line-height: 1.7;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: #6b4f3b;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* BUTTERFLIES */
+.butterfly {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.9;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh);
+  }
+  100% {
+    transform: translateY(-10vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey my girl 🤎</h1>
+
+  <p>
+    I'm so proud of you…<br><br>
+    Thank you soo much for coming into my life  
+    and understanding me so much.<br><br>
+    I love you soo much 🤍
+  </p>
+
+<button onclick="window.location.href='page2.html'">
+  Tumse thoda sa baat karna Alishuu ❤️
+</button>
+
+</div>
+
+<script>
+function createButterfly() {
+  const b = document.createElement("div");
+  b.className = "butterfly";
+  b.innerText = "🦋";
+
+  b.style.left = Math.random() * window.innerWidth + "px";
+  b.style.animationDuration = (7 + Math.random() * 5) + "s";
+  b.style.fontSize = (18 + Math.random() * 12) + "px";
+
+  document.body.appendChild(b);
+
+  setTimeout(() => {
+    b.remove();
+  }, 12000);
+}
+
+setInterval(createButterfly, 500);
+
+</script>
+
+</body>
+</html>

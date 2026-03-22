@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just us 🤎</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+
+  background: radial-gradient(circle at center, #e8d8c3 0%, #c4a484 100%);
+  height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* CARD */
+.card {
+  width: 420px;
+  padding: 25px;
+
+  border-radius: 25px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+  text-align: center;
+  color: #3e2c2c;
+}
+
+/* TEXT */
+.msg {
+  margin: 6px 0;
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* BUTTON */
+.next-btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #6b4f3b;
+  color: white;
+  cursor: pointer;
+  display: none;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.25;
+  animation: floatUp linear forwards;
+}
+
+/* SMOOTH FLOAT */
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-20vh) scale(1.2);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div id="chat"></div>
+</div>
+
+<button class="next-btn" id="nextBtn">Ek aur baat hai ❤️</button>
+
+<script>
+const chat = document.getElementById("chat");
+const nextBtn = document.getElementById("nextBtn");
+
+const messages = [
+  "My life...",
+  "tum busy ho abhi bhi?",
+  "nahi bas tumse baat karni thi",
+  "pata hai...",
+  "tum meri life me sabse best cheez ho 🤎",
+  "and I'm really lucky to have you",
+  "I mean it...",
+  "and i just want to say that im with you",
+  "tum overthinking karo kuch bhi karo mere se baat kiya karo",
+  "im here for you my girl im not perfect but im trying my best",
+  "to make you happy and feel alive",
+  "mat roya karo mera pyara sa bacha tumhari tears",
+  "mere se dekha nhi jata ik its hard for everything",
+  "there are problems soo many of them but life doesn't end at there",
+  "im with you its hard to trust me but still im here for you",
+  "im here for you im here for you an't going anywhere",
+  "trust me it will not make you regret to choose me",
+  "your not alone, everytime every problem everysecond im with you in sliences",
+  "I love you soo much ❤️",
+  "overthinking mat kiya karo meri jaan ❤️",
+  "apki smile bohot pyari lagti h wo smile kho kabhi khona mat",
+  "tum bs meri ho or mai bs apka hu",
+  "or ik aj ka din meri liya bohot special h bhula nhi hu pagal ladki ❤️"
+];
+
+let i = 0;
+
+function showMessage() {
+  if (i < messages.length) {
+    const msg = document.createElement("div");
+    msg.className = "msg";
+    msg.innerText = messages[i];
+
+    chat.appendChild(msg);
+
+    i++;
+    setTimeout(showMessage, 1100);
+  } else {
+    nextBtn.style.display = "block";
+  }
+}
+
+showMessage();
+
+nextBtn.onclick = () => {
+  window.location.href = "page3.html";
+};
+
+/* ❤️ PERFECT HEART SYSTEM */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "🤎";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  const size = 18 + Math.random() * 20;
+  heart.style.fontSize = size + "px";
+
+  const duration = 8 + Math.random() * 6;
+  heart.style.animationDuration = duration + "s";
+
+  const drift = (Math.random() - 0.5) * 100;
+  heart.style.transform = `translateX(${drift}px)`;
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, duration * 1000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
